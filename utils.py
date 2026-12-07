@@ -1,7 +1,7 @@
 import regex as re
 
 
-def get_nums_from_string(string):
+def get_signed_nums_from_string(string):
     """
     Finds all integers that appear in the provided string and returns them as a list.
 
@@ -16,6 +16,24 @@ def get_nums_from_string(string):
 
     return ints
 
+def get_nums_from_string(string):
+    """
+    Finds all integers that appear in the provided string and returns them as a list.
+
+    :param string: The string to parse into ints
+    :return: An ordered list of the integers that appear in string
+    """
+    nums = re.findall("[0-9]+", string)
+
+    ints = list()
+    for num in nums:
+        ints.append(int(num))
+
+    return ints
+
+def get_caps_strings_from_string(string):
+    caps = re.findall("[A-Z]+", string)
+    return caps
 
 def get_max(items):
     """
